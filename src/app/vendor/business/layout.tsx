@@ -1,0 +1,42 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { RequireAccount } from "@/components/account/RequireAccount";
+import { VendorShell, type VendorNavItem } from "@/components/vendor/VendorShell";
+import { useBusiness } from "@/components/vendor/business/useBusiness";
+
+const nav: VendorNavItem[] = [
+  { href: "/vendor/business", label: "Overview", icon: "grid" },
+  { href: "/vendor/business/verify", label: "Verify passport", icon: "scan" },
+  { href: "/vendor/business/offers", label: "Offers", icon: "tag" },
+  { href: "/vendor/business/limits", label: "Validity & limits", icon: "clock" },
+  { href: "/vendor/business/location", label: "Location & geofencing", icon: "pin" },
+  { href: "/vendor/business/analytics", label: "Location analytics", icon: "layers" },
+  { href: "/vendor/business/redemptions", label: "Redemption history", icon: "history" },
+  { href: "/vendor/business/profile", label: "Business profile", icon: "building" },
+  { href: "/vendor/business/settings", label: "Account settings", icon: "settings" },
+];
+
+function Frame({ children }: { children: ReactNode }) {
+  const { data } = useBusiness();
+  if (!data) return <p className="p-8">We couldn’t find your business data.</p>;
+  return (
+    <VendorShell
+      nav={nav}
+      trackLabel="Activities & Businesses"
+      businessName={data.profile.name}
+      status={data.profile.status}
+      publicHref={data.profile.partnerSlug ? `/offers/${data.profile.partnerSlug}` : undefined}
+    >
+      {children}
+    </VendorShell>
+  );
+}
+
+export default function BusinessLayout({ children }: { children: ReactNode }) {
+  return (
+    <RequireAccount role="vendor" track="business">
+      <Frame>{children}</Frame>
+    </RequireAccount>
+  );
+}

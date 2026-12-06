@@ -1,0 +1,42 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { RequireAccount } from "@/components/account/RequireAccount";
+import { VendorShell, type VendorNavItem } from "@/components/vendor/VendorShell";
+import { useStays } from "@/components/vendor/stays/useStays";
+
+const nav: VendorNavItem[] = [
+  { href: "/vendor/stays", label: "Overview", icon: "grid" },
+  { href: "/vendor/stays/property", label: "Property profile", icon: "building" },
+  { href: "/vendor/stays/rooms", label: "Room categories", icon: "bed" },
+  { href: "/vendor/stays/inventory", label: "Room inventory", icon: "layers" },
+  { href: "/vendor/stays/pricing", label: "Date-wise pricing", icon: "rupee" },
+  { href: "/vendor/stays/bookings", label: "Bookings", icon: "calendar" },
+  { href: "/vendor/stays/guests", label: "Guest details", icon: "users" },
+  { href: "/vendor/stays/photos", label: "Photos & amenities", icon: "image" },
+  { href: "/vendor/stays/settings", label: "Account settings", icon: "settings" },
+];
+
+function Frame({ children }: { children: ReactNode }) {
+  const { data } = useStays();
+  if (!data) return <p className="p-8">We couldn’t find your property data.</p>;
+  return (
+    <VendorShell
+      nav={nav}
+      trackLabel="Hotels & Stays"
+      businessName={data.property.name}
+      status={data.property.status}
+      publicHref={data.property.hotelSlug ? `/hotels/${data.property.hotelSlug}` : undefined}
+    >
+      {children}
+    </VendorShell>
+  );
+}
+
+export default function StaysLayout({ children }: { children: ReactNode }) {
+  return (
+    <RequireAccount role="vendor" track="stays">
+      <Frame>{children}</Frame>
+    </RequireAccount>
+  );
+}

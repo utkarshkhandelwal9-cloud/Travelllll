@@ -1,0 +1,340 @@
+import type { Partner, PartnerCategory } from "@/lib/types";
+import { photo } from "./photos";
+
+const showCode = "Show your 8-character Digital Passport code before you order or pay.";
+const duringStay = "Valid from your check-in date to your check-out date.";
+
+export const partnerCategories: PartnerCategory[] = ["Café", "Restaurant", "Souvenirs", "Activities"];
+
+export const partners: Partner[] = [
+  // ── Rishikesh ─────────────────────────────────────────────
+  {
+    slug: "ganga-rapids-adventures",
+    name: "Ganga Rapids Adventures",
+    category: "Activities",
+    destinationSlug: "rishikesh",
+    area: "Shivpuri",
+    image: photo("rafting"),
+    description: "Certified river guides running Grade III–IV rafting on the Ganga since 2009, with full safety kit and a riverside briefing.",
+    hours: "Daily, 8:00 AM – 3:00 PM",
+    benefit: {
+      headline: "16 km rafting at the 12 km price",
+      detail: "Book the Brahmpuri 12 km run and ride the full 16 km stretch from Shivpuri, including ‘Roller Coaster’ and ‘Golf Course’ rapids.",
+      terms: [showCode, duringStay, "Subject to river conditions on the day.", "Minimum age 14."],
+    },
+  },
+  {
+    slug: "tapovan-bean-house",
+    name: "Tapovan Bean House",
+    category: "Café",
+    destinationSlug: "rishikesh",
+    area: "Tapovan",
+    image: photo("latte"),
+    description: "A sunlit café above the Laxman Jhula road with single-origin coffee from Coorg and bakes from their own oven.",
+    hours: "Daily, 7:30 AM – 9:00 PM",
+    benefit: {
+      headline: "10% off your bill",
+      detail: "Ten percent off everything on the menu, including coffee beans to take home.",
+      terms: [showCode, duringStay, "Dine-in and takeaway."],
+    },
+  },
+  {
+    slug: "vjs-cafe",
+    name: "VJs Cafe",
+    category: "Café",
+    destinationSlug: "rishikesh",
+    area: "Tapovan",
+    image: photo("cafeInterior"),
+    description: "A relaxed Tapovan café with river-facing seating, fresh bakes and all-day comfort food.",
+    hours: "Daily, 8:00 AM – 10:00 PM",
+    benefit: {
+      headline: "10% off bills above ₹1,500",
+      detail: "Ten percent off your bill when it comes to more than ₹1,500, plus one free lemon tea.",
+      terms: [showCode, duringStay, "Discount applies to bills above ₹1,500 before taxes."],
+    },
+  },
+  {
+    slug: "laxman-jhula-crafts",
+    name: "Laxman Jhula Crafts",
+    category: "Souvenirs",
+    destinationSlug: "rishikesh",
+    area: "Laxman Jhula",
+    image: photo("alley"),
+    description: "Handmade brass, singing bowls and hand-block textiles from artisans across Uttarakhand.",
+    hours: "Daily, 10:00 AM – 8:30 PM",
+    benefit: {
+      headline: "15% off handcrafted souvenirs",
+      detail: "Fifteen percent off all handmade items in store.",
+      terms: [showCode, duringStay],
+    },
+  },
+
+  // ── Goa ───────────────────────────────────────────────────
+  {
+    slug: "assagao-bakehouse",
+    name: "Assagao Bakehouse",
+    category: "Café",
+    destinationSlug: "goa",
+    area: "Assagao",
+    image: photo("coffeeCups"),
+    description: "A garden café known for its sourdough, poi and the best chocolate chip cookies in North Goa.",
+    hours: "Tue – Sun, 8:00 AM – 6:00 PM",
+    benefit: {
+      headline: "A complimentary cookie with any coffee",
+      detail: "Order any coffee and pick a freshly baked cookie from the counter, on the house.",
+      terms: [showCode, duringStay, "One cookie per passport per visit."],
+    },
+  },
+  {
+    slug: "fishermans-table",
+    name: "The Fisherman’s Table",
+    category: "Restaurant",
+    destinationSlug: "goa",
+    area: "Palolem",
+    image: photo("terraceRestaurant"),
+    description: "Beachside Goan seafood with the catch of the day written on a chalkboard each evening.",
+    hours: "Daily, 12:00 PM – 11:00 PM",
+    benefit: {
+      headline: "Complimentary dessert",
+      detail: "A bebinca or serradura on the house with any two main courses.",
+      terms: [showCode, duringStay],
+    },
+  },
+  {
+    slug: "assagao-ceramics",
+    name: "Assagao Ceramics Studio",
+    category: "Souvenirs",
+    destinationSlug: "goa",
+    area: "Assagao",
+    image: photo("cafeInterior"),
+    description: "Hand-thrown tableware and azulejo-style tiles made in a studio behind the shop.",
+    hours: "Mon – Sat, 10:00 AM – 7:00 PM",
+    benefit: {
+      headline: "12% off studio pieces",
+      detail: "Twelve percent off all ceramics, including made-to-order tiles.",
+      terms: [showCode, duringStay],
+    },
+  },
+
+  // ── Jaipur ────────────────────────────────────────────────
+  {
+    slug: "pink-city-chai-co",
+    name: "Pink City Chai Co.",
+    category: "Café",
+    destinationSlug: "jaipur",
+    area: "MI Road",
+    image: photo("cafeInterior"),
+    description: "Kulhad chai, bun maska and pyaaz kachori in a restored 1940s shopfront.",
+    hours: "Daily, 7:00 AM – 10:00 PM",
+    benefit: {
+      headline: "10% off your bill",
+      detail: "Ten percent off food and drinks.",
+      terms: [showCode, duringStay],
+    },
+  },
+  {
+    slug: "nahargarh-view-rooftop",
+    name: "Nahargarh View Rooftop",
+    category: "Restaurant",
+    destinationSlug: "jaipur",
+    area: "Old City",
+    image: photo("dinner"),
+    description: "Rajasthani thalis and laal maas on a rooftop facing the fort, lit up after sunset.",
+    hours: "Daily, 6:00 PM – 11:30 PM",
+    benefit: {
+      headline: "Complimentary dessert",
+      detail: "Ghevar or malpua on the house with any dinner order.",
+      terms: [showCode, duringStay, "Table reservations recommended."],
+    },
+  },
+  {
+    slug: "johari-block-prints",
+    name: "Johari Bazaar Block Prints",
+    category: "Souvenirs",
+    destinationSlug: "jaipur",
+    area: "Johari Bazaar",
+    image: photo("hawaMahal", 1200),
+    description: "Hand-block printed quilts, scarves and table linen from Bagru and Sanganer printers.",
+    hours: "Daily, 10:30 AM – 9:00 PM",
+    benefit: {
+      headline: "15% off block-printed textiles",
+      detail: "Fifteen percent off all hand-printed textiles.",
+      terms: [showCode, duringStay],
+    },
+  },
+
+  // ── Alleppey ──────────────────────────────────────────────
+  {
+    slug: "backwater-kayak-collective",
+    name: "Backwater Kayak Collective",
+    category: "Activities",
+    destinationSlug: "alleppey",
+    area: "Kainakary",
+    image: photo("keralaCanoe", 1200),
+    description: "Guided kayak trails through the narrow canals of Kuttanad, timed for sunrise when the water is still.",
+    hours: "Daily, 6:00 AM – 10:00 AM",
+    benefit: {
+      headline: "3-hour trail at the 2-hour price",
+      detail: "Book the 2-hour sunrise trail and stay out for the full 3-hour loop past the paddy fields.",
+      terms: [showCode, duringStay, "Subject to weather."],
+    },
+  },
+  {
+    slug: "kuttanad-kitchen",
+    name: "Kuttanad Kitchen",
+    category: "Restaurant",
+    destinationSlug: "alleppey",
+    area: "Alleppey town",
+    image: photo("restaurant"),
+    description: "Karimeen pollichathu, appam and stew served on banana leaf beside the canal.",
+    hours: "Daily, 11:30 AM – 10:00 PM",
+    benefit: {
+      headline: "Complimentary payasam",
+      detail: "A bowl of the day’s payasam with every meal.",
+      terms: [showCode, duringStay],
+    },
+  },
+
+  // ── Manali ────────────────────────────────────────────────
+  {
+    slug: "manalsu-bakery-cafe",
+    name: "Manalsu Bakery Café",
+    category: "Café",
+    destinationSlug: "manali",
+    area: "Old Manali",
+    image: photo("strawberryDessert"),
+    description: "Apple crumble, cinnamon rolls and strong coffee by the river in Old Manali.",
+    hours: "Daily, 8:00 AM – 9:00 PM",
+    benefit: {
+      headline: "Complimentary dessert",
+      detail: "A slice of apple crumble or a cinnamon roll with any hot drink.",
+      terms: [showCode, duringStay, "One per passport per visit."],
+    },
+  },
+  {
+    slug: "solang-sky-flyers",
+    name: "Solang Sky Flyers",
+    category: "Activities",
+    destinationSlug: "manali",
+    area: "Solang Valley",
+    image: photo("hiker"),
+    description: "Tandem paragliding with licensed pilots from the Solang launch site.",
+    hours: "Daily, 9:00 AM – 4:00 PM (seasonal)",
+    benefit: {
+      headline: "Long flight at the short-flight price",
+      detail: "Pay for the 10-minute tandem flight and fly the 15-minute route from the higher launch.",
+      terms: [showCode, duringStay, "Subject to wind conditions.", "Weight limits apply."],
+    },
+  },
+  {
+    slug: "himachali-weaves",
+    name: "Himachali Weaves",
+    category: "Souvenirs",
+    destinationSlug: "manali",
+    area: "Mall Road",
+    image: photo("alley"),
+    description: "Kullu shawls, caps and pattu woven by a women’s cooperative from the valley.",
+    hours: "Daily, 10:00 AM – 8:00 PM",
+    benefit: {
+      headline: "10% off Kullu weaves",
+      detail: "Ten percent off shawls, stoles and caps.",
+      terms: [showCode, duringStay],
+    },
+  },
+
+  // ── Agra ──────────────────────────────────────────────────
+  {
+    slug: "kinari-marble-inlay",
+    name: "Kinari Marble Inlay Studio",
+    category: "Souvenirs",
+    destinationSlug: "agra",
+    area: "Taj Ganj",
+    image: photo("tajArch", 1200),
+    description: "Watch pietra dura artisans at work, then choose from coasters, boxes and tabletops.",
+    hours: "Daily, 9:00 AM – 8:00 PM",
+    benefit: {
+      headline: "15% off marble inlay pieces",
+      detail: "Fifteen percent off all pieces made in the studio.",
+      terms: [showCode, duringStay],
+    },
+  },
+  {
+    slug: "mughlai-courtyard",
+    name: "Mughlai Courtyard",
+    category: "Restaurant",
+    destinationSlug: "agra",
+    area: "Fatehabad Road",
+    image: photo("restaurantInterior"),
+    description: "Slow-cooked Mughlai dishes in an open courtyard, a short ride from the Taj.",
+    hours: "Daily, 12:00 PM – 11:00 PM",
+    benefit: {
+      headline: "Complimentary phirni",
+      detail: "Saffron phirni on the house with any main course.",
+      terms: [showCode, duringStay],
+    },
+  },
+
+  // ── Amritsar ──────────────────────────────────────────────
+  {
+    slug: "lawrence-road-kulcha-house",
+    name: "Lawrence Road Kulcha House",
+    category: "Restaurant",
+    destinationSlug: "amritsar",
+    area: "Lawrence Road",
+    image: photo("restaurant"),
+    description: "Tandoor-fresh Amritsari kulchas with chole and a dollop of white butter.",
+    hours: "Daily, 8:00 AM – 4:00 PM",
+    benefit: {
+      headline: "Complimentary dessert",
+      detail: "A kulfi on the house with any kulcha meal.",
+      terms: [showCode, duringStay],
+    },
+  },
+  {
+    slug: "hall-bazaar-phulkari",
+    name: "Hall Bazaar Phulkari",
+    category: "Souvenirs",
+    destinationSlug: "amritsar",
+    area: "Hall Bazaar",
+    image: photo("alley"),
+    description: "Hand-embroidered phulkari dupattas and juttis from Punjab’s villages.",
+    hours: "Mon – Sat, 10:00 AM – 9:00 PM",
+    benefit: {
+      headline: "12% off phulkari & juttis",
+      detail: "Twelve percent off all embroidery and footwear.",
+      terms: [showCode, duringStay],
+    },
+  },
+
+  // ── Shimla ────────────────────────────────────────────────
+  {
+    slug: "ridge-cafe-books",
+    name: "Ridge Café & Books",
+    category: "Café",
+    destinationSlug: "shimla",
+    area: "The Ridge",
+    image: photo("coffeeCups"),
+    description: "Second-hand books, hot chocolate and window seats looking over the valley.",
+    hours: "Daily, 9:00 AM – 9:00 PM",
+    benefit: {
+      headline: "10% off your bill",
+      detail: "Ten percent off food, drinks and books.",
+      terms: [showCode, duringStay],
+    },
+  },
+  {
+    slug: "kufri-pine-trails",
+    name: "Kufri Pine Trails",
+    category: "Activities",
+    destinationSlug: "shimla",
+    area: "Kufri",
+    image: photo("forestLake", 1200),
+    description: "Guided forest walks and short treks through the deodar and pine forests above Kufri.",
+    hours: "Daily, 8:00 AM – 4:00 PM",
+    benefit: {
+      headline: "Half-day trek at the 2-hour price",
+      detail: "Book the 2-hour forest walk and continue to the Mahasu Peak viewpoint with your guide.",
+      terms: [showCode, duringStay, "Subject to weather."],
+    },
+  },
+];

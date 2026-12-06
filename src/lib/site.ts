@@ -1,0 +1,17 @@
+/**
+ * Brand name and tagline. There is no logo yet: the name is shown as a text wordmark.
+ */
+export const site = {
+  name: "BeyondTravel",
+  tagline: "Travel is just the beginning",
+  description:
+    "Book hotels with zero commission and unlock a Digital Passport of local perks at the cafés, restaurants, shops and adventures around your stay.",
+};
+
+export const nav = [
+  { href: "/destinations", label: "Destinations" },
+  { href: "/hotels", label: "Hotels" },
+  { href: "/offers", label: "Local perks" },
+  { href: "/nearby", label: "Nearby" },
+  { href: "/passport", label: "My Passport" },
+] as const;
